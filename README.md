@@ -52,3 +52,4 @@ Include only the ABI versions you build and need to support. The
 between the `lib` prefix and `.so` suffix.
 
 <p align="center"><sub>when IOS ipa?</sub></p>
+<p align="center"><sub>yh i dont know english. i hate ai .-. </sub></p>
