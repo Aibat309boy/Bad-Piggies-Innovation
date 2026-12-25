@@ -20,7 +20,8 @@ The library is loaded from `onCreate` like this:
 
     const-string v0, "LibraryName"
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
-.end method
+
+... many line
 ```
 
 Replace `"LibraryName"` with the name of the `.so` file without the `lib`
