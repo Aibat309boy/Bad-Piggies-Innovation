@@ -35,4 +35,20 @@ prefix or `.so` suffix. After changing and rebuilding the APK:
 These are different APK and Android ABI versions. Test only compatible
 versions and keep backups of the original APK.
 
+### Where does the `.so` file go?
+
+With the default `ndk-build` output, the compiled library is typically in
+`libs/<ABI>/libLibraryName.so`. Put it in the matching ABI folder when
+packaging the APK:
+
+```text
+lib/arm64-v8a/libLibraryName.so
+lib/armeabi-v7a/libLibraryName.so
+```
+
+The APK contains `lib/`, while `ndk-build` commonly outputs to `libs/`.
+Include only the ABI versions you build and need to support. The
+`LibraryName` in `System.loadLibrary("LibraryName")` must match the name
+between the `lib` prefix and `.so` suffix.
+
 <p align="center"><sub>when IOS ipa?</sub></p>
