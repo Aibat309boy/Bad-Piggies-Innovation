@@ -4,3 +4,5 @@
 
 after an years...
 2.3.6 to 2.4.3379!
+
+maybe this soruce code can build `.so`
