@@ -1,4 +1,4 @@
-<h1 align=center><b>Bad Piggies Piggies Innovation</b></h1>
+<h1 align=center><b>Bad Piggies Innovation</b></h1>
 
 > [!IMPORTANT]
 > This project is made with a *very* major help of LLMs (GitHub Copilot)
