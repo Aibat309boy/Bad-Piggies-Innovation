@@ -1,23 +1,37 @@
 <h1 align=center><b>Bad Piggies Piggies Innovation</b></h1>
 
-<p align=center border-left=15px><img src="screenhot/Screenshot_2026-12-25-21-10-36-608_com.Innovation.BadPiggiesHD.jpg" alt="BPLE"></p><p align=center border-left=15px><img src="screenhot/Screenshot_2026-12-25-21-10-42-648_com.Innovation.BadPiggiesHD.jpg" alt="BPLE"></p>
+> [!IMPORTANT]
+> This project is made with a *very* major help of LLMs (GitHub Copilot)
+
+<p align=center border-left=15px><img src="screenhot/Screenshot_2026-12-25-21-10-36-608_com.Innovation.BadPiggiesHD.jpg" alt="build says HI!"></p><p align=center border-left=15px><img src="screenhot/Screenshot_2026-12-25-21-10-42-648_com.Innovation.BadPiggiesHD.jpg" alt="version"></p>
 
 after an years...
 2.3.6 to 2.4.3379!
 
-maybe this soruce code can build `.so` 
+This source code may be built into a native `.so` library.
 
-when open apk they go edit `.dex` what looks path `com > unity3d > player > UnityPlayerActivity` this.
+When modifying an APK you own or are authorized to test, open the `.dex`
+code and find the activity at `com/unity3d/player/UnityPlayerActivity`.
+The library is loaded from `onCreate` like this:
 
-``
-.method protected onCreate(Landroid/os/Bundle;)V <-- here where `onCreate`
+```smali
+.method protected onCreate(Landroid/os/Bundle;)V
     .registers 4
 
-    const-string v0, `"Here Name from .so"`
-
+    const-string v0, "LibraryName"
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
-``
+.end method
+```
 
-save `.dex` they sign apk so many version bad piggies...
+Replace `"LibraryName"` with the name of the `.so` file without the `lib`
+prefix or `.so` suffix. After changing and rebuilding the APK:
 
-enjoy my english is bad .-.
+1. Replace the `.dex` file.
+2. Add matching native library under the APK ABI directory.
+3. Build the APK.
+4. Sign it with a valid key.
+
+These are different APK and Android ABI versions. Test only compatible
+versions and keep backups of the original APK.
+
+<p align="center"><sub>when IOS ipa?</sub></p>
